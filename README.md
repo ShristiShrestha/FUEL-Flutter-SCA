@@ -7,7 +7,7 @@ Supplementary data (`data/Supplement Data.zip`) and its interactive dashboard (`
 | | Address |
 |---|---|
 | **Local** | **http://localhost:8603/** (fixed port, always reused) |
-| GitHub Pages | `https://<github-user>.github.io/<repo-name>/` (once the repo and Pages are set up, see [dashboard/DEPLOY.md](dashboard/DEPLOY.md)) |
+| GitHub Pages | https://shristishrestha.github.io/FUEL-Flutter-SCA/ (deployed from the `dashboard` branch, see [dashboard/DEPLOY.md](dashboard/DEPLOY.md)) |
 
 ## Run it locally
 

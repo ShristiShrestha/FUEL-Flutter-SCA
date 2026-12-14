@@ -5,7 +5,7 @@ An interactive, accessible dashboard for this project's supplementary data (`dat
 GPT-4o reviewed one screen from each of 15 open-source Flutter apps for usability and accessibility issues. 15 developers (3 per screen) voted on every issue, rated the suggested fixes, listed their own findings and judged policy violations. Includes screenshots, source code, the GPT-4o outputs and the structured-prompt results.
 
 **Local URL:** http://localhost:8603/ (fixed port, always reused)
-**Published URL (after setup):** `https://<github-user>.github.io/<repo-name>/` (see [DEPLOY.md](DEPLOY.md))
+**Published URL:** https://shristishrestha.github.io/FUEL-Flutter-SCA/ (see [DEPLOY.md](DEPLOY.md))
 
 ## Sections
 

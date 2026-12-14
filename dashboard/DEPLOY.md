@@ -2,7 +2,7 @@
 
 The dashboard is a static site. [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) runs on every push to the **`dashboard`** branch that touches `dashboard/`, `data/` or the workflow (or when started by hand from the Actions tab, choosing the `dashboard` branch). It installs `dashboard/requirements.txt`, runs `dashboard/build_data.py` against `data/Supplement Data.zip`, and publishes `dashboard/site` to:
 
-**`https://<github-user>.github.io/<repo-name>/`**
+**`https://shristishrestha.github.io/FUEL-Flutter-SCA/`**
 
 All paths in the site are relative, so it works under any repo sub-path with no base-path setting.
 
