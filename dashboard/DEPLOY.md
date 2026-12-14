@@ -1,6 +1,6 @@
 # Deploying to GitHub Pages
 
-The dashboard is a static site. [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) runs on every push to **`main`** that touches `dashboard/`, `data/` or the workflow (or when started by hand). It installs `dashboard/requirements.txt`, runs `dashboard/build_data.py` against `data/Supplement Data.zip`, and publishes `dashboard/site` to:
+The dashboard is a static site. [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) runs on every push to the **`dashboard`** branch that touches `dashboard/`, `data/` or the workflow (or when started by hand from the Actions tab, choosing the `dashboard` branch). It installs `dashboard/requirements.txt`, runs `dashboard/build_data.py` against `data/Supplement Data.zip`, and publishes `dashboard/site` to:
 
 **`https://<github-user>.github.io/<repo-name>/`**
 
@@ -14,11 +14,10 @@ All paths in the site are relative, so it works under any repo sub-path with no 
 
 ```bash
 cd tosem-fuel-flutter-sca
-git init -b main
+git checkout -b dashboard        # this repo deploys from the dashboard branch, not main
 git add .
 git commit -m "Add supplementary data dashboard"
-git remote add origin git@github.com:<github-user>/<repo-name>.git
-git push -u origin main
+git push -u origin dashboard
 ```
 
 `.gitignore` keeps the generated `dashboard/site/data/` and `dashboard/site/files/` out of git; CI regenerates them. `data/Supplement Data.zip` **is** committed (CI needs it; it is under GitHub's 100 MB file limit).
@@ -26,8 +25,8 @@ git push -u origin main
 ### On GitHub
 
 - [ ] **Repo visibility:** Pages on a **private** repo needs a paid plan (Pro / Team / Enterprise). On a free account, make the repo public. The published site is public either way.
-- [ ] **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**.
-- [ ] **Settings → Environments → `github-pages`:** if you deploy from a branch other than `main`, add it under *Deployment branches and tags* (and change `branches:` in the workflow).
+- [ ] **Settings → Pages → Build and deployment → Source:** choose **GitHub Actions**. (If it is left on *Deploy from a branch*, GitHub runs its own Jekyll build instead, which fails with `No such file or directory … /docs`.)
+- [ ] **Settings → Environments → `github-pages` → Deployment branches and tags:** add a rule for **`dashboard`**. By default this environment only accepts the default branch, so without the rule the deploy job fails with "Branch is not allowed to deploy".
 - [ ] **Actions → Deploy dashboard to GitHub Pages:** if the first push ran before Pages was enabled, select **Run workflow** to start it again.
 - [ ] Wait for both jobs (`build`, `deploy`) to finish, then open the URL shown on the `deploy` job.
 
